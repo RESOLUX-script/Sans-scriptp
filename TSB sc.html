@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kotak Animasi Garis Pelangi + Copy</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #1a1a2e;
+            font-family: Arial, sans-serif;
+        }
+
+        .kotak-animasi {
+            position: relative;
+            width: auto;
+            height: auto;
+            max-width: 450px;
+            padding: 25px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            z-index: 1;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .kotak-animasi:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+        }
+
+        .kotak-animasi::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            background: conic-gradient(
+                #ff0000,
+                #ff8000,
+                #ffff00,
+                #00ff00,
+                #0000ff,
+                #4b0082,
+                #8b00ff,
+                #ff0000
+            );
+            width: 200%;
+            height: 200%;
+            animation: putar-pelangi 4s linear infinite;
+            z-index: -1;
+        }
+
+        .konten-kotak {
+            position: relative;
+            background-color: #2a2a44;
+            border-radius: 10px;
+            padding: 20px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+
+        .konten-kotak h2 {
+            margin-top: 0;
+            font-size: 1.6em;
+            color: #f0f0f0;
+        }
+
+        /* Teks yang dicopy (dipisah) */
+        .teks-copy {
+            margin-top: 10px;
+        }
+
+        /* Tombol copy */
+        .copy-btn {
+            margin-top: 15px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            background-color: #00c853;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+            font-size: 1em;
+            font-weight: bold;
+        }
+
+        .copy-btn:hover {
+            background-color: #00e676;
+            transform: scale(1.05);
+        }
+
+        .copy-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Teks notif copy */
+        .notif {
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #76ff03;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        @keyframes putar-pelangi {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 500px) {
+            .kotak-animasi {
+                max-width: 90%;
+                padding: 20px;
+            }
+            .konten-kotak h2 {
+                font-size: 1.3em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="kotak-animasi">
+        <div class="konten-kotak">
+            <h2>use saitama for sans script</h2>
+            <!-- 👇 teks yang akan dicopy terpisah -->
+            <p class="teks-copy" id="teks">
+              loadstring (game:HttpGet ("https://paste.ee/r/
+rF9d3"))()
+            </p>
+        </div>
+
+        <button class="copy-btn" onclick="copyText()">📋 Copy Text</button>
+        <div class="notif" id="notif">✔ Teks berhasil dicopy!</div>
+    </div>
+
+    <script>
+        function copyText() {
+            const text = document.getElementById("teks").innerText; // hanya teks di <p>
+            navigator.clipboard.writeText(text).then(() => {
+                const notif = document.getElementById("notif");
+                notif.style.opacity = 1;
+                setTimeout(() => notif.style.opacity = 0, 2000);
+            });
+        }
+    </script>
+
+</body>
+</html>
